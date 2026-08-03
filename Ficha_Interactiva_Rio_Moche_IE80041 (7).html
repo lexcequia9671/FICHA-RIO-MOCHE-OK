@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El río Moche — Ficha de investigación científica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+  :root{
+    --primary:#AE2323;
+    --primary-dark:#7A1414;
+    --primary-light:#E3AFAF;
+    --blush:#E4F1F5;
+    --paper:#FFFDFB;
+    --ink:#3A2222;
+    --muted:#72898F;
+    --line:#CBE2E9;
+    --gold:#C98A2C;
+    --ok:#2C7A4B;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--blush);
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{ font-family:'Fredoka',sans-serif; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--primary);
+    color:#fff;
+    padding:3rem 1.5rem 4.5rem;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-1px; height:60px;
+    background:var(--blush);
+    clip-path: polygon(0 60%, 5% 55%, 10% 60%, 15% 68%, 20% 60%, 25% 52%, 30% 60%, 35% 68%, 40% 60%, 45% 52%, 50% 60%, 55% 68%, 60% 60%, 65% 52%, 70% 60%, 75% 68%, 80% 60%, 85% 52%, 90% 60%, 95% 68%, 100% 60%, 100% 100%, 0 100%);
+  }
+  .eyebrow{
+    letter-spacing:3px; font-size:.75rem; font-weight:700; text-transform:uppercase;
+    color:#F4CFCF; margin-bottom:.75rem;
+  }
+  .hero h1{ font-size:2.4rem; font-weight:700; margin:0 0 .6rem; }
+  .hero p.sub{ font-size:1.05rem; color:#FBE3E3; margin:0 auto; max-width:560px; }
+  .school-badge{
+    display:inline-block; margin-top:1.5rem; background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.35); border-radius:999px;
+    padding:.5rem 1.25rem; font-size:.85rem; font-weight:700;
+  }
+
+  /* ---------- JOURNEY LAYOUT ---------- */
+  .journey{
+    max-width:900px; margin:-1.5rem auto 0; padding:0 1.25rem 4rem;
+    position:relative;
+  }
+  section.step{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:1.75rem 1.75rem 2rem;
+    margin-bottom:1.5rem;
+    box-shadow:0 2px 0 var(--line);
+  }
+  .step-head{ display:flex; align-items:center; gap:.9rem; margin-bottom:.35rem; }
+  .step-num{
+    flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+    background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Fredoka',sans-serif; font-weight:700; font-size:1.15rem;
+    box-shadow:0 0 0 4px var(--blush);
+  }
+  .kicker{ font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); }
+  .step h2{ font-size:1.5rem; margin:.1rem 0 0; color:var(--primary-dark); }
+  .step-body{ margin-top:1rem; }
+  .lead{ color:var(--muted); font-size:.98rem; margin:0 0 1rem; }
+
+  textarea, input[type=text]{
+    width:100%; font-family:'Nunito',sans-serif; font-size:.95rem; color:var(--ink);
+    background:var(--blush); border:1px solid var(--line); border-radius:10px;
+    padding:.75rem .9rem; resize:vertical;
+  }
+  textarea:focus, input[type=text]:focus{ outline:none; border-color:var(--primary); background:#fff; }
+  textarea::placeholder, input::placeholder{ color:#B79694; font-style:italic; }
+  label.field-label{ display:block; font-weight:700; font-size:.92rem; margin-bottom:.4rem; color:var(--ink); }
+
+  .callout{
+    background:var(--primary); color:#fff; border-radius:14px; padding:1.1rem 1.3rem;
+    display:flex; gap:.8rem; align-items:flex-start; margin-top:1rem;
+  }
+  .callout .ic{ font-size:1.4rem; }
+  .callout p{ margin:0; font-style:italic; font-size:.95rem; }
+
+  .fact{
+    background:var(--primary-dark); color:#FCE9E9; border-radius:12px; padding:1rem 1.2rem;
+    font-size:.9rem; font-style:italic; margin-top:1.2rem;
+  }
+
+  /* cause cards */
+  .grid-4{ display:grid; grid-template-columns:repeat(4,1fr); gap:.9rem; margin-top:1rem; }
+  .cause-card{
+    background:var(--blush); border:1px solid var(--line); border-radius:14px; padding:1.1rem .9rem; text-align:center;
+  }
+  .cause-card .ic-circle{
+    width:52px; height:52px; border-radius:50%; background:var(--primary); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto .6rem;
+  }
+  .cause-card h4{ margin:.2rem 0 .4rem; font-size:.95rem; color:var(--primary-dark); }
+  .cause-card p{ margin:0; font-size:.8rem; color:var(--muted); }
+
+  /* evidence 3-col */
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem; }
+  .ev-card{ background:var(--blush); border:1px solid var(--line); border-radius:14px; padding:1.1rem; }
+  .ev-card .ic-row{ display:flex; align-items:center; gap:.6rem; margin-bottom:.7rem; }
+  .ev-card .ic-circle-sm{
+    width:38px; height:38px; border-radius:50%; background:var(--primary); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex:0 0 auto;
+  }
+  .ev-card h4{ margin:0; font-size:.95rem; color:var(--primary-dark); }
+  .ev-card textarea{ min-height:70px; font-size:.85rem; }
+
+  /* explanation pieces */
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+  .piece{ background:var(--primary-dark); color:#fff; border-radius:14px; padding:1.1rem 1.2rem; }
+  .piece .badge{
+    width:32px; height:32px; border-radius:50%; background:#fff; color:var(--primary-dark);
+    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.9rem; margin-bottom:.5rem;
+  }
+  .piece h4{ margin:0 0 .3rem; font-size:1rem; }
+  .piece .q{ font-size:.82rem; font-style:italic; color:#F4CFCF; margin-bottom:.6rem; }
+  .piece textarea{ background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3); color:#fff; min-height:60px; font-size:.85rem; }
+  .piece textarea::placeholder{ color:rgba(255,255,255,.55); }
+
+  /* infographic sketch */
+  .infografia-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1rem; }
+  canvas#sketch{ width:100%; height:220px; background:#fff; border-radius:10px; border:1px solid var(--line); touch-action:none; cursor:crosshair; }
+  .sketch-tools{ display:flex; gap:.6rem; margin-top:.6rem; }
+  button{
+    font-family:'Nunito',sans-serif; font-weight:700; font-size:.85rem; cursor:pointer;
+    border-radius:999px; border:1px solid var(--primary); padding:.55rem 1.1rem;
+    background:#fff; color:var(--primary); transition:.15s;
+  }
+  button:hover{ background:var(--primary); color:#fff; }
+  button.primary{ background:var(--primary); color:#fff; }
+  button.primary:hover{ background:var(--primary-dark); border-color:var(--primary-dark); }
+
+  /* reflection rows */
+  .reflect-row{ display:flex; gap:1rem; align-items:flex-start; margin-top:1rem; }
+  .reflect-letter{
+    flex:0 0 auto; width:38px; height:38px; border-radius:50%; background:var(--primary);
+    color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-family:'Fredoka',sans-serif;
+  }
+  .reflect-row .field{ flex:1; }
+
+  /* self eval */
+  .eval-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem; }
+  .eval-card{ background:var(--primary); color:#fff; border-radius:14px; padding:1rem 1.2rem; }
+  .eval-card .letter{ width:30px; height:30px; border-radius:50%; background:#fff; color:var(--primary); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:.5rem; }
+  .eval-card p.crit{ margin:0 0 .6rem; font-weight:700; font-size:.9rem; }
+  .eval-card textarea{ background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff; min-height:55px; font-size:.83rem; }
+  .eval-card textarea::placeholder{ color:rgba(255,255,255,.6); }
+
+  .progress-wrap{ margin-top:1rem; }
+  .progress-bar{ height:8px; background:var(--line); border-radius:999px; overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--primary); width:0%; transition:width .3s; }
+  .progress-label{ font-size:.78rem; color:var(--muted); margin-top:.35rem; text-align:right; }
+
+  /* diploma */
+  .diploma-section{ text-align:center; }
+  .diploma-form{ display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin-top:1rem; }
+  .diploma-form input{ max-width:280px; }
+  #diploma-card{
+    display:none; margin:1.75rem auto 0; max-width:640px;
+    background:#fff; border:3px solid var(--primary); border-radius:18px; padding:2.2rem 1.5rem;
+    position:relative;
+  }
+  #diploma-card .icons{ font-size:1.8rem; margin-bottom:.5rem; }
+  #diploma-card .kicker2{ letter-spacing:2px; font-size:.78rem; font-weight:800; color:var(--primary); text-transform:uppercase; }
+  #diploma-card h3{ font-family:'Fredoka',sans-serif; font-size:1.9rem; color:var(--primary-dark); margin:.4rem 0 .2rem; }
+  #diploma-name{ font-family:'Fredoka',sans-serif; font-size:1.3rem; color:var(--ink); margin:.3rem 0 1rem; }
+  #diploma-card hr{ border:none; border-top:1px solid var(--line); width:60%; margin:1rem auto; }
+  #diploma-card .desc{ font-style:italic; color:var(--muted); font-size:.95rem; max-width:480px; margin:0 auto 1rem; }
+  #diploma-card .foot{ font-size:.85rem; color:var(--muted); margin-top:1.2rem; }
+  #diploma-card .foot b{ color:var(--ink); }
+
+  .final-word{ text-align:center; padding:2.5rem 1rem 1rem; color:var(--muted); font-size:.85rem; }
+
+  @media(max-width:760px){
+    .grid-4{ grid-template-columns:repeat(2,1fr); }
+    .grid-3{ grid-template-columns:1fr; }
+    .grid-2{ grid-template-columns:1fr; }
+    .infografia-wrap{ grid-template-columns:1fr; }
+    .eval-grid{ grid-template-columns:1fr; }
+    .hero h1{ font-size:1.8rem; }
+  }
+
+  @media print{
+    body *{ visibility:hidden; }
+    #diploma-card, #diploma-card *{ visibility:visible; }
+    #diploma-card{ display:block !important; position:absolute; left:0; top:0; width:100%; border:4px solid var(--primary); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="eyebrow">Exploradores del agua</div>
+    <h1>El río Moche: una investigación científica</h1>
+    <p class="sub">Ciencia y Tecnología · 1.er grado</p>
+    <div class="school-badge">I.E. N° 80041 "José Carlos Mariátegui"</div>
+  </div>
+
+  <div class="journey">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">0% completado</div>
+    </div>
+
+    <section class="step" id="s1">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <div>
+          <div class="kicker">Punto de partida</div>
+          <h2>Situación significativa</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p>Los niños y niñas de primer grado de la I.E. N° 80041 "José Carlos Mariátegui" fueron de visita al río Moche. Al llegar, observaron el agua de color oscuro, con mal olor, basura flotando y algunas personas arrojando desechos cerca de la orilla.</p>
+        <div class="callout">
+          <span class="ic">💬</span>
+          <p>Los niños se preguntaron: "¿Por qué el agua del río está tan sucia? ¿Quién la ensucia? ¿Le hace daño a las plantas, a los animales y a nosotros?"</p>
+        </div>
+        <p class="lead" style="margin-top:1rem;">Con esta ficha vamos a explorar nuestras ideas, construir conocimiento científico, analizar evidencias y construir una explicación, tal como lo hacen las científicas y los científicos.</p>
+      </div>
+    </section>
+
+    <section class="step" id="s2">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <div>
+          <div class="kicker">Antes de investigar</div>
+          <h2>Exploramos nuestras ideas</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Antes de aprender más, cuéntanos qué piensas tú, con tus propias palabras.</p>
+        <label class="field-label">¿Por qué crees que el agua del río Moche está sucia?</label>
+        <textarea class="tracked" rows="3" placeholder="Yo creo que el agua está sucia porque..."></textarea>
+      </div>
+    </section>
+
+    <section class="step" id="s3">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <div>
+          <div class="kicker">Aprendemos juntos</div>
+          <h2>Construimos conocimientos científicos</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">La contaminación del agua ocurre cuando se le agregan sustancias o elementos que dañan a los seres vivos que dependen de ella. En el río Moche, esto pasa por varias causas:</p>
+        <div class="grid-4">
+          <div class="cause-card"><div class="ic-circle">🚽</div><h4>Aguas residuales</h4><p>Desagües de algunas viviendas y localidades que van directo al río, sin ser tratados antes.</p></div>
+          <div class="cause-card"><div class="ic-circle">⛏️</div><h4>Relaves de minería</h4><p>Restos de la actividad minera en la parte alta de la cuenca que llegan hasta el río.</p></div>
+          <div class="cause-card"><div class="ic-circle">🏭</div><h4>Residuos industriales</h4><p>Desechos de algunas fábricas y talleres que se vierten en el agua sin tratamiento.</p></div>
+          <div class="cause-card"><div class="ic-circle">🗑️</div><h4>Basura</h4><p>Plástico y otros desechos que las personas dejan cerca o dentro del río.</p></div>
+        </div>
+        <div class="fact">🔬 Un dato importante: el agua contaminada puede tener microbios que enferman a las personas y a los animales, y afecta a las plantas que se riegan con ella.</div>
+        <label class="field-label" style="margin-top:1.2rem; display:block;">¿Cuál de estas causas te sorprendió más? Escribe una idea clave que aprendiste.</label>
+        <textarea class="tracked" rows="2" placeholder="Aprendí que..."></textarea>
+      </div>
+    </section>
+
+    <section class="step" id="s4">
+      <div class="step-head">
+        <div class="step-num">4</div>
+        <div>
+          <div class="kicker">Como una científica o científico</div>
+          <h2>Analizamos evidencia y datos</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Recuerda lo que observaste en la visita. Cada observación es una evidencia. Escribe lo que viste, oliste o notaste:</p>
+        <div class="grid-3">
+          <div class="ev-card">
+            <div class="ic-row"><div class="ic-circle-sm">💧</div><h4>El agua</h4></div>
+            <label class="field-label">¿De qué color y olor era el agua?</label>
+            <textarea class="tracked" rows="2" placeholder="Ejemplo: color oscuro, mal olor"></textarea>
+          </div>
+          <div class="ev-card">
+            <div class="ic-row"><div class="ic-circle-sm">🗑️</div><h4>La basura</h4></div>
+            <label class="field-label">¿Qué desechos encontraste cerca del río?</label>
+            <textarea class="tracked" rows="2" placeholder="Ejemplo: bolsas, botellas..."></textarea>
+          </div>
+          <div class="ev-card">
+            <div class="ic-row"><div class="ic-circle-sm">🧍</div><h4>Las personas</h4></div>
+            <label class="field-label">¿Qué hacían las personas alrededor del río?</label>
+            <textarea class="tracked" rows="2" placeholder="Ejemplo: botaban basura..."></textarea>
+          </div>
+        </div>
+        <label class="field-label" style="margin-top:1.2rem; display:block;">A partir de lo que observaste, plantea una pregunta de investigación.</label>
+        <textarea class="tracked" rows="2" placeholder="¿Por qué...? ¿Cómo...? ¿Qué pasaría si...?"></textarea>
+      </div>
+    </section>
+
+    <section class="step" id="s5">
+      <div class="step-head">
+        <div class="step-num">5</div>
+        <div>
+          <div class="kicker">Unimos lo que sabemos</div>
+          <h2>Elaboramos una explicación científica</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Una buena explicación científica junta cuatro piezas: el fenómeno, el conocimiento científico, la relación de causa y efecto, y la evidencia. Completa cada pieza:</p>
+        <div class="grid-2">
+          <div class="piece">
+            <div class="badge">1</div>
+            <h4>Fenómeno</h4>
+            <div class="q">¿Qué está pasando?</div>
+            <textarea class="tracked" rows="2" placeholder="El agua del río Moche..."></textarea>
+          </div>
+          <div class="piece">
+            <div class="badge">2</div>
+            <h4>Conocimiento científico</h4>
+            <div class="q">¿Qué aprendiste que lo explica?</div>
+            <textarea class="tracked" rows="2" placeholder="Sabemos que el agua se contamina cuando..."></textarea>
+          </div>
+          <div class="piece">
+            <div class="badge">3</div>
+            <h4>Causa y efecto</h4>
+            <div class="q">¿Qué causa esto y qué consecuencia trae?</div>
+            <textarea class="tracked" rows="2" placeholder="Porque las personas... entonces el agua..."></textarea>
+          </div>
+          <div class="piece">
+            <div class="badge">4</div>
+            <h4>Evidencia</h4>
+            <div class="q">¿Qué observaste que lo demuestra?</div>
+            <textarea class="tracked" rows="2" placeholder="Nosotros vimos/olimos..."></textarea>
+          </div>
+        </div>
+        <div class="fact" style="background:var(--gold); color:#3A2A0A;">🧩 Cuando completes las cuatro piezas, tendrás tu explicación científica completa.</div>
+      </div>
+    </section>
+
+    <section class="step" id="s6">
+      <div class="step-head">
+        <div class="step-num">6</div>
+        <div>
+          <div class="kicker">Compartimos lo aprendido</div>
+          <h2>Argumentamos y comunicamos</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Vamos a planear una infografía para presentar nuestras conclusiones. Primero, escribe las ideas principales:</p>
+        <div class="infografia-wrap">
+          <div>
+            <label class="field-label">Título de tu infografía</label>
+            <input type="text" class="tracked" placeholder="Ejemplo: ¡Cuidemos el río Moche!">
+            <label class="field-label" style="margin-top:.9rem;">Mensaje principal para tus compañeros</label>
+            <textarea class="tracked" rows="3" placeholder="Quiero que mis compañeros sepan que..."></textarea>
+          </div>
+          <div>
+            <label class="field-label">🎨 Haz tu boceto de la infografía aquí</label>
+            <canvas id="sketch"></canvas>
+            <div class="sketch-tools">
+              <button type="button" onclick="clearSketch()">Borrar dibujo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="s7">
+      <div class="step-head">
+        <div class="step-num">7</div>
+        <div>
+          <div class="kicker">Reflexionamos</div>
+          <h2>Ronda de preguntas</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="reflect-row">
+          <div class="reflect-letter">A</div>
+          <div class="field">
+            <label class="field-label">¿Qué evidencia respalda tu explicación?</label>
+            <textarea class="tracked" rows="2" placeholder="La evidencia que respalda mi explicación es..."></textarea>
+          </div>
+        </div>
+        <div class="reflect-row">
+          <div class="reflect-letter">B</div>
+          <div class="field">
+            <label class="field-label">¿Qué acciones propones para solucionar o disminuir el problema?</label>
+            <textarea class="tracked" rows="2" placeholder="Yo propongo que..."></textarea>
+          </div>
+        </div>
+        <div class="reflect-row">
+          <div class="reflect-letter">C</div>
+          <div class="field">
+            <label class="field-label">¿Cómo comunicarías tus resultados a tus compañeros?</label>
+            <textarea class="tracked" rows="2" placeholder="Le contaría a mis compañeros usando..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="s8">
+      <div class="step-head">
+        <div class="step-num">8</div>
+        <div>
+          <div class="kicker">Pienso sobre mi aprendizaje</div>
+          <h2>Autoevaluación</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Responde con tus propias palabras cómo te fue con cada criterio:</p>
+        <div class="eval-grid">
+          <div class="eval-card"><div class="letter">A</div><p class="crit">Formulé preguntas sobre el fenómeno científico.</p><textarea class="tracked" placeholder="Escribe tu respuesta aquí..."></textarea></div>
+          <div class="eval-card"><div class="letter">B</div><p class="crit">Utilicé conocimiento científico para explicar.</p><textarea class="tracked" placeholder="Escribe tu respuesta aquí..."></textarea></div>
+          <div class="eval-card"><div class="letter">C</div><p class="crit">Analicé evidencias para sustentar mis ideas.</p><textarea class="tracked" placeholder="Escribe tu respuesta aquí..."></textarea></div>
+          <div class="eval-card"><div class="letter">D</div><p class="crit">Comuniqué conclusiones con argumentos.</p><textarea class="tracked" placeholder="Escribe tu respuesta aquí..."></textarea></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="s9">
+      <div class="step-head">
+        <div class="step-num">9</div>
+        <div>
+          <div class="kicker">Llegamos a la desembocadura</div>
+          <h2>Producto final</h2>
+        </div>
+      </div>
+      <div class="step-body">
+        <p class="lead">Escribe tu explicación científica final sobre el agua del río Moche, basada en las evidencias que analizaste:</p>
+        <label class="field-label">Mi explicación científica sobre el agua</label>
+        <textarea class="tracked" rows="4" placeholder="El agua del río Moche... porque... la evidencia que lo demuestra es..."></textarea>
+      </div>
+    </section>
+
+    <section class="step diploma-section" id="s10">
+      <div class="step-head" style="justify-content:center;">
+        <div class="step-num">🎓</div>
+        <div>
+          <div class="kicker">Producto final</div>
+          <h2>¡Termina tu viaje por el río del conocimiento!</h2>
+        </div>
+      </div>
+      <p class="lead">Escribe tu nombre y genera tu diploma como pequeña científica o pequeño científico del agua.</p>
+      <div class="diploma-form">
+        <input type="text" id="student-name" placeholder="Nombre del estudiante">
+        <button class="primary" type="button" onclick="generarDiploma()">🎓 Generar mi diploma</button>
+        <button type="button" onclick="window.print()">🖨️ Imprimir diploma</button>
+      </div>
+
+      <div id="diploma-card">
+        <div class="icons">🌊🔬</div>
+        <div class="kicker2">Diploma de investigación científica</div>
+        <h3>Pequeña Científica del Agua</h3>
+        <div id="diploma-name">—</div>
+        <hr>
+        <p class="desc">Por haber explorado, observado, analizado evidencias y construido una explicación científica sobre la contaminación del río Moche, demostrando curiosidad y pensamiento científico.</p>
+        <div class="foot">
+          <b>I.E. N° 80041 "José Carlos Mariátegui"</b><br>
+          Ciencia y Tecnología · 1.er grado · <span id="diploma-date"></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="final-word">I.E. N° 80041 "José Carlos Mariátegui" · Ciencia y Tecnología · 1.er grado</div>
+  </div>
+
+<script>
+  function updateProgress(){
+    var fields = document.querySelectorAll('.tracked');
+    var filled = 0;
+    fields.forEach(function(f){ if(f.value && f.value.trim().length>0) filled++; });
+    var pct = Math.round((filled/fields.length)*100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = pct + '% completado';
+  }
+  document.querySelectorAll('.tracked').forEach(function(f){
+    f.addEventListener('input', updateProgress);
+  });
+  updateProgress();
+
+  function generarDiploma(){
+    var name = document.getElementById('student-name').value.trim();
+    document.getElementById('diploma-name').textContent = name.length ? name : '—';
+    var today = new Date();
+    var opts = { day:'numeric', month:'long', year:'numeric' };
+    document.getElementById('diploma-date').textContent = today.toLocaleDateString('es-PE', opts);
+    var card = document.getElementById('diploma-card');
+    card.style.display = 'block';
+    card.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  var canvas = document.getElementById('sketch');
+  var ctx = canvas.getContext('2d');
+  function resizeCanvas(){
+    var rect = canvas.getBoundingClientRect();
+    var ratio = window.devicePixelRatio || 1;
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#AE2323';
+  }
+  window.addEventListener('resize', function(){
+    var data = canvas.toDataURL();
+    var prevRect = canvas.getBoundingClientRect();
+    resizeCanvas();
+    var img = new Image();
+    img.onload = function(){ ctx.drawImage(img,0,0,prevRect.width,prevRect.height); };
+    img.src = data;
+  });
+  resizeCanvas();
+
+  var drawing = false;
+  function getPos(e){
+    var rect = canvas.getBoundingClientRect();
+    var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    var y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+    return {x:x, y:y};
+  }
+  function start(e){ drawing = true; var p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); e.preventDefault(); }
+  function move(e){ if(!drawing) return; var p = getPos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); e.preventDefault(); }
+  function stop(){ drawing = false; }
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', stop);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', stop);
+
+  function clearSketch(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+</script>
+
+</body>
+</html>
